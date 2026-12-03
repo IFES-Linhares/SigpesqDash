@@ -208,7 +208,7 @@
   },
   {
     "agencia": "CNPq",
-    "titulo": "Chamada Pública CNPq/Petrobras N° 31/2026 - Projeto InspirAÇÃO",
+    "titulo": "Chamada Pública CNPq/Petrobras nº 31/2026 - Projeto InspirAÇÃO",
     "prazoFim": "2026-12-08",
     "prazoTexto": "2026-12-08",
     "situacao": "Aberto",
@@ -240,6 +240,15 @@
     "prazoTexto": "2026-12-08",
     "situacao": "Aberto",
     "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-23-2026/chamada-publica-cnpq-N-23-2026",
+    "fonte": "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
+  },
+  {
+    "agencia": "CNPq",
+    "titulo": "Chamada Pública CNPq/Embrapii nº 39/2026 - Programa de Mestrado e Doutorado para Inovação (MAI/DAI) CNPq/Embrapii",
+    "prazoFim": "2026-12-08",
+    "prazoTexto": "2026-12-08",
+    "situacao": "Aberto",
+    "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-39-2026/chamada-publica-cnpq-N-39-2026",
     "fonte": "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
   },
   {
