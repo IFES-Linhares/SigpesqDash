@@ -226,15 +226,6 @@
   },
   {
     "agencia": "CNPq",
-    "titulo": "Chamada Pública CNPq/CAPES Nº 30/2026 – Programa de Mestrado e Doutorado Acadêmico para Inovação – MAI/DAI",
-    "prazoFim": "2027-01-15",
-    "prazoTexto": "2027-01-15",
-    "situacao": "Aberto",
-    "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-30-2026/chamada-publica-cnpq-N-30-2026",
-    "fonte": "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
-  },
-  {
-    "agencia": "CNPq",
     "titulo": "Chamada CNPq/MIR Nº 23/2026 - Programa Lélia Gonzalez de fomento a pesquisas sobre desigualdades étnico-raciais na ciência, na educação e na sociedade brasileiras",
     "prazoFim": "2027-01-15",
     "prazoTexto": "2027-01-15",
@@ -249,6 +240,15 @@
     "prazoTexto": "2027-01-15",
     "situacao": "Aberto",
     "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-39-2026/chamada-publica-cnpq-N-39-2026",
+    "fonte": "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
+  },
+  {
+    "agencia": "CNPq",
+    "titulo": "Chamada CNPq/MIR Nº 22/2026 - Ciência e Tecnologia para Fortalecimento do Sistema Nacional de Promoção da Igualdade Racial",
+    "prazoFim": "2027-01-15",
+    "prazoTexto": "2027-01-15",
+    "situacao": "Aberto",
+    "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-22-2026/chamada-publica-cnpq-N-22-2026",
     "fonte": "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
   },
   {
