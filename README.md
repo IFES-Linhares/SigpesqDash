@@ -62,6 +62,36 @@ Os KPIs **Em Andamento** e **Finalizados** (no Dashboard) funcionam como atalhos
 a tabela já abre filtrada. O CSV exportado também inclui `Inicio Vigencia`, `Fim Vigencia`
 e `Situacao Vigencia`, e o Relatório traz a contagem por situação.
 
+## Projetos em execução do IFES Linhares: grupo, professor e laboratórios
+
+A aba **Projetos** abre por padrão no recorte **IFES Linhares · Em execução**
+(`campusExecucao`/`campusLotacao` = Linhares e vigência ativa). O seletor de escopo
+(`IFES Linhares · Em execução` / `Todos os projetos`) fica acima dos filtros, e o KPI
+**Em Andamento** leva direto para esse recorte.
+
+- **Grupo de pesquisa**: vínculo direto quando o(a) coordenador(a) é liderança de um grupo
+  de `grupos.json`; caso contrário, correspondência aproximada pela área do conhecimento
+  (marcada como "aproximada").
+- **Laboratórios possíveis**: sugestão automática por área do projeto e palavras-chave do
+  título, usando o catálogo `LABORATORIOS` embutido em `dashboard/index.html`
+  (Bloco B: B-101 a B-205, B-106/208; LaTIC; LaTeC; Laboratório de Biologia; Laboratório de Física).
+  As regras (`areas` e `palavras`) ficam no próprio catálogo e podem ser ajustadas ali.
+- Novos filtros na aba Projetos: **Grupo de pesquisa** e **Laboratório** (incluindo
+  "Sem grupo identificado" e "Sem laboratório específico"). O CSV exportado inclui
+  `Grupo de Pesquisa` e `Laboratorios Possiveis`.
+- A aba **Relatórios** abre em **IFES Linhares · Em execução** com: panorama (projetos,
+  professores, grupos, laboratórios), tabela por projeto (professor, grupo, laboratórios
+  possíveis com o motivo da sugestão), consolidado por laboratório, consolidado por grupo
+  e lista de projetos sem laboratório específico mapeado. O botão **Imprimir** usa layout
+  A4 paisagem. O seletor **Todos os projetos** mantém o relatório geral anterior.
+- A aba **Laboratórios** lista o catálogo do campus, quantos projetos em execução cada
+  laboratório pode atender e o botão **Ver projetos** (abre Projetos já filtrado por
+  aquele laboratório no escopo IFES Linhares · Em execução).
+
+> As sugestões de laboratório e as correspondências aproximadas de grupo são um apoio
+> automático: a disponibilidade do espaço deve ser confirmada com a coordenação do
+> laboratório e com o portfólio de laboratórios do Integra IFES.
+
 ## Publicação (Rota A — GitHub Pages)
 
 1. A coleta atualiza `docs/`.

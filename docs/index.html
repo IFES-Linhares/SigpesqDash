@@ -732,6 +732,119 @@
         }
 
         .btn-clear { align-self: flex-end; }
+        .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+        /* Escopo rápido (IFES Linhares · Em execução) e chips de grupo/laboratório */
+        .scope-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .scope-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 34px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .scope-btn:hover { color: var(--text-main); border-color: var(--border-strong); }
+        .scope-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+
+        .scope-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .scope-count {
+            padding: 1px 7px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .scope-btn.active .scope-count { background: rgba(255, 255, 255, .22); color: #fff; }
+
+        .chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .lab-chip, .grupo-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 7px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 11.5px;
+            font-weight: 500;
+            line-height: 1.55;
+            white-space: nowrap;
+        }
+
+        .lab-chip .lab-id {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--primary-text);
+            white-space: nowrap;
+        }
+
+        .grupo-chip.aprox { border-style: dashed; color: var(--text-muted); }
+        .cell-note { font-size: 11.5px; color: var(--text-muted); }
+
+        .lab-sugestoes {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .lab-sugestoes li {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3px 6px;
+        }
+
+        .mini-info,
+        .lab-sugestoes .mini-info {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .report-note {
+            margin: 10px 0 0;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
 
         .table-wrapper {
             overflow: auto;
@@ -744,8 +857,16 @@
             border-spacing: 0;
         }
 
-        #projectsTable { min-width: 900px; }
+        #projectsTable { min-width: 1080px; }
+        #projectsTable .cell-title { min-width: 210px; max-width: 360px; }
+        #projectsTable th, #projectsTable td { padding-left: 10px; padding-right: 10px; }
+        #projectsTable th:first-child, #projectsTable td:first-child { padding-left: 16px; }
+        #projectsTable td[data-label="Coordenador / grupo"] { min-width: 150px; }
+        #projectsTable td[data-label="Laboratórios possíveis"] { min-width: 186px; }
+        #projectsTable .lab-chip { white-space: normal; }
+        .coord-grupo { margin-top: 5px; }
         #editaisTable, #gruposTable { min-width: 640px; }
+        #labsTable { min-width: 860px; }
 
         thead th {
             position: sticky;
@@ -942,6 +1063,22 @@
         #relatorioContent table td:last-child { width: 120px; }
         #relatorioContent tbody tr:hover { background: transparent; }
 
+        /* Relatório detalhado (projetos em execução) */
+        #relatorioContent table.relatorio-detalhe,
+        #relatorioContent table.relatorio-tabela { min-width: 860px; }
+
+        #relatorioContent table.relatorio-detalhe th:last-child,
+        #relatorioContent table.relatorio-detalhe td:last-child,
+        #relatorioContent table.relatorio-tabela th:last-child,
+        #relatorioContent table.relatorio-tabela td:last-child { width: auto; }
+
+        #relatorioContent table.relatorio-detalhe td { vertical-align: top; }
+        #relatorioContent table.relatorio-detalhe .cell-title { min-width: 240px; max-width: 380px; }
+        #relatorioContent table.relatorio-detalhe .cell-title .mini-info { margin-top: 4px; }
+        #relatorioContent table.relatorio-tabela td { vertical-align: top; }
+        #relatorioContent table.relatorio-tabela td:first-child { min-width: 220px; }
+        #relatorioContent .lab-chip, #relatorioContent .grupo-chip { white-space: normal; }
+
         /* ============================================================
            Rodapé
            ============================================================ */
@@ -997,21 +1134,22 @@
             .nav-item { min-height: 44px; }
 
             /* Tabelas viram cartões no mobile */
-            #projectsTable, #gruposTable, #editaisTable { min-width: 0; }
-            #projectsTable thead, #gruposTable thead, #editaisTable thead { display: none; }
-            #projectsTable tbody, #gruposTable tbody, #editaisTable tbody,
-            #projectsTable tr, #gruposTable tr, #editaisTable tr { display: block; }
+            #projectsTable, #gruposTable, #editaisTable, #labsTable { min-width: 0; }
+            #projectsTable thead, #gruposTable thead, #editaisTable thead, #labsTable thead { display: none; }
+            #projectsTable tbody, #gruposTable tbody, #editaisTable tbody, #labsTable tbody,
+            #projectsTable tr, #gruposTable tr, #editaisTable tr, #labsTable tr { display: block; }
 
-            #projectsTable tr, #gruposTable tr, #editaisTable tr {
+            #projectsTable tr, #gruposTable tr, #editaisTable tr, #labsTable tr {
                 padding: 14px 16px;
                 border-bottom: 1px solid var(--border);
             }
 
             #projectsTable tr:last-child,
             #gruposTable tr:last-child,
-            #editaisTable tr:last-child { border-bottom: 0; }
+            #editaisTable tr:last-child,
+            #labsTable tr:last-child { border-bottom: 0; }
 
-            #projectsTable td, #gruposTable td, #editaisTable td {
+            #projectsTable td, #gruposTable td, #editaisTable td, #labsTable td {
                 display: flex;
                 align-items: flex-start;
                 gap: 10px;
@@ -1022,15 +1160,18 @@
 
             #projectsTable tr:hover,
             #gruposTable tr:hover,
-            #editaisTable tr:hover { background: transparent; }
+            #editaisTable tr:hover,
+            #labsTable tr:hover { background: transparent; }
 
             #projectsTable td[colspan],
             #gruposTable td[colspan],
-            #editaisTable td[colspan] { display: block; padding: 0; }
+            #editaisTable td[colspan],
+            #labsTable td[colspan] { display: block; padding: 0; }
 
             #projectsTable td[data-label]::before,
             #gruposTable td[data-label]::before,
-            #editaisTable td[data-label]::before {
+            #editaisTable td[data-label]::before,
+            #labsTable td[data-label]::before {
                 content: attr(data-label);
                 flex: 0 0 92px;
                 padding-top: 2px;
@@ -1042,15 +1183,17 @@
             }
 
             #projectsTable td.cell-code { margin-bottom: 4px; }
-            #editaisTable td:first-child { margin-bottom: 4px; }
+            #editaisTable td:first-child, #labsTable td:first-child { margin-bottom: 4px; }
             #projectsTable td.cell-code::before,
             #projectsTable td.cell-title::before,
             #gruposTable td.cell-title::before,
-            #editaisTable td.cell-title::before { content: none; }
+            #editaisTable td.cell-title::before,
+            #labsTable td.cell-title::before { content: none; }
 
             #projectsTable td.cell-title,
             #gruposTable td.cell-title,
-            #editaisTable td.cell-title {
+            #editaisTable td.cell-title,
+            #labsTable td.cell-title {
                 display: block;
                 min-width: 0;
                 max-width: none;
@@ -1095,6 +1238,7 @@
            Impressão (relatório)
            ============================================================ */
         @media print {
+            @page { size: A4 landscape; margin: 10mm; }
             body { background: #fff; }
             aside, .topbar, .sidebar-overlay, footer, .btn { display: none !important; }
             main { margin-left: 0; }
@@ -1105,6 +1249,16 @@
                 break-inside: avoid;
             }
             thead th { position: static; }
+            .table-wrapper { overflow: visible !important; }
+            #relatorioContent { padding: 0; }
+            .scope-btn { display: none !important; }
+            #relatorioContent table.relatorio-detalhe,
+            #relatorioContent table.relatorio-tabela { min-width: 0; }
+            #relatorioContent table.relatorio-detalhe thead th,
+            #relatorioContent table.relatorio-tabela thead th { white-space: normal; }
+            #relatorioContent table.relatorio-detalhe tr,
+            #relatorioContent table.relatorio-tabela tr { break-inside: avoid; }
+            #relatorioContent .cell-title { min-width: 0; max-width: none; }
         }
 
     </style>
@@ -1156,6 +1310,10 @@
             <button type="button" class="nav-item" data-section="grupos" data-title="Grupos de Pesquisa">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 Grupos
+            </button>
+            <button type="button" class="nav-item" data-section="laboratorios" data-title="Laboratórios do Campus">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>
+                Laboratórios
             </button>
         </nav>
         <div class="sidebar-foot">
@@ -1261,12 +1419,16 @@
                     <div class="table-head-row">
                         <div>
                             <h2 class="section-title">Projetos Cadastrados <span class="count-chip" id="projectCount">—</span></h2>
-                            <p class="section-sub">Consulte vigência, parecer e dados de cada projeto.</p>
+                            <p class="section-sub">Consulte vigência, grupo de pesquisa, laboratórios possíveis e parecer de cada projeto.</p>
                         </div>
                         <div class="search-box">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                            <input type="text" id="tableSearch" placeholder="Buscar por projeto, coordenador ou área..." aria-label="Buscar projetos">
+                            <input type="text" id="tableSearch" placeholder="Buscar por projeto, coordenador, grupo, laboratório..." aria-label="Buscar projetos">
                         </div>
+                    </div>
+                    <div class="scope-bar" role="group" aria-label="Escopo dos projetos">
+                        <button type="button" class="scope-btn active" id="scopeExec" aria-pressed="true" onclick="aplicarEscopo('exec')">IFES Linhares · Em execução <span class="scope-count" id="scopeExecCount">—</span></button>
+                        <button type="button" class="scope-btn" id="scopeTodos" aria-pressed="false" onclick="aplicarEscopo('todos')">Todos os projetos</button>
                     </div>
                     <div class="toolbar" id="filtersRow">
                         <label class="field">
@@ -1303,6 +1465,14 @@
                                 <option value="1+">Com financiamento</option>
                             </select>
                         </label>
+                        <label class="field">
+                            <span class="field-label">Grupo de pesquisa</span>
+                            <select id="filterGrupo" onchange="aplicarFiltros()"></select>
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Laboratório</span>
+                            <select id="filterLab" onchange="aplicarFiltros()"></select>
+                        </label>
                         <button class="btn btn-clear" onclick="limparFiltros()">Limpar filtros</button>
                     </div>
                 </div>
@@ -1312,17 +1482,18 @@
                             <tr>
                                 <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(0)">Código<span class="sort-ico" aria-hidden="true">↕</span></th>
                                 <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(1)">Título<span class="sort-ico" aria-hidden="true">↕</span></th>
-                                <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(2)">Coordenador<span class="sort-ico" aria-hidden="true">↕</span></th>
+                                <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(2)">Coordenador / grupo<span class="sort-ico" aria-hidden="true">↕</span></th>
                                 <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(3)">Campus<span class="sort-ico" aria-hidden="true">↕</span></th>
                                 <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(4)">Área<span class="sort-ico" aria-hidden="true">↕</span></th>
-                                <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(5)">Vigência<span class="sort-ico" aria-hidden="true">↕</span></th>
-                                <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(6)">Parecer<span class="sort-ico" aria-hidden="true">↕</span></th>
+                                <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(5)">Laboratórios possíveis<span class="sort-ico" aria-hidden="true">↕</span></th>
+                                <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(6)">Vigência<span class="sort-ico" aria-hidden="true">↕</span></th>
+                                <th scope="col" tabindex="0" aria-sort="none" onclick="sortTable(7)">Parecer<span class="sort-ico" aria-hidden="true">↕</span></th>
                             </tr>
                         </thead>
                         <tbody id="tableBody">
-                            <tr><td colspan="7"><div class="skeleton" style="height:20px; width:100%"></div></td></tr>
-                            <tr><td colspan="7"><div class="skeleton" style="height:20px; width:100%"></div></td></tr>
-                            <tr><td colspan="7"><div class="skeleton" style="height:20px; width:100%"></div></td></tr>
+                            <tr><td colspan="8"><div class="skeleton" style="height:20px; width:100%"></div></td></tr>
+                            <tr><td colspan="8"><div class="skeleton" style="height:20px; width:100%"></div></td></tr>
+                            <tr><td colspan="8"><div class="skeleton" style="height:20px; width:100%"></div></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1336,7 +1507,7 @@
                     <div class="table-head-row">
                         <div>
                             <h2 class="section-title">Relatório de Projetos</h2>
-                            <p class="section-sub">Panorama consolidado para impressão e prestação de contas.</p>
+                            <p class="section-sub">Projetos em execução no IFES Linhares com professor, grupo de pesquisa e laboratórios possíveis.</p>
                         </div>
                         <button class="btn" onclick="window.print()">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -1392,6 +1563,51 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
+        </section>
+
+        <!-- Laboratórios -->
+        <section id="content-laboratorios" style="display:none">
+            <div class="table-section">
+                <div class="table-head">
+                    <div class="table-head-row">
+                        <div>
+                            <h2 class="section-title">Laboratórios do IFES Campus Linhares <span class="count-chip" id="labsCount">—</span></h2>
+                            <p class="section-sub">Catálogo de apoio para relacionar os projetos em execução aos possíveis espaços do campus.</p>
+                        </div>
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="tableSearchLabs" placeholder="Buscar por laboratório, sala ou foco..." aria-label="Buscar laboratórios">
+                        </div>
+                    </div>
+                    <div class="toolbar">
+                        <label class="field">
+                            <span class="field-label">Projetos em execução</span>
+                            <select id="filterLabUso" onchange="aplicarFiltrosLaboratorios()">
+                                <option value="">Todos os laboratórios</option>
+                                <option value="com">Com projetos em execução</option>
+                                <option value="sem">Sem projetos em execução</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="labsTable">
+                        <thead>
+                            <tr>
+                                <th scope="col">Laboratório</th>
+                                <th scope="col">Local</th>
+                                <th scope="col">Foco / estrutura</th>
+                                <th scope="col">Projetos em execução</th>
+                                <th scope="col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBodyLabs">
+                            <tr><td colspan="5"><div class="skeleton" style="height:20px; width:100%"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="section-sub" style="margin-top:12px">A relação de laboratórios pode mudar (novas salas, espaços recém-implantados ou de uso restrito). Consulte também o portfólio de laboratórios no Integra IFES e a página institucional de laboratórios do campus. As sugestões por projeto são automáticas e não confirmam disponibilidade.</p>
             </div>
         </section>
 
@@ -1459,6 +1675,41 @@
         let dadosFiltradosGrupos = [];
         let dadosFiltradosEditais = [];
         let chartArea, chartStatus, chartEvolucao;
+
+        // ===== CATÁLOGO DE LABORATÓRIOS DO IFES CAMPUS LINHARES =====
+        // Fonte: relação de laboratórios do campus (Bloco B, LaTIC, LaTeC, Biologia e Física).
+        // "areas" e "palavras" servem apenas para SUGERIR possíveis laboratórios a cada
+        // projeto; a disponibilidade real deve ser confirmada com a coordenação do espaço.
+        const LABORATORIOS = [
+            { id: 'B-101', curto: 'Eletrotécnica e Máquinas Elétricas', nome: 'Laboratório de Eletrotécnica e Máquinas Elétricas', local: 'Bloco B · Sala B-101', foco: 'Apoio às aulas práticas de eletrotécnica e acionamentos.', areas: ['Engenharia Elétrica'], palavras: ['eletrot', 'motor', 'máquina', 'acionamento', 'energia', 'microrrede', 'potência', 'eletricidade'] },
+            { id: 'B-102', curto: 'Robótica e Sistemas de Manufatura', nome: 'Laboratório de Robótica e Sistemas de Manufatura', local: 'Bloco B · Sala B-102', foco: 'Robótica, redes industriais, supervisórios e pesquisa em manufatura e automação.', areas: [], palavras: ['robot', 'manufatura', 'indústria 4.0', 'impressão 3d', 'automação industrial', 'redes industriais', 'supervisório'] },
+            { id: 'B-103', curto: 'Pneumática e Hidráulica', nome: 'Laboratório de Pneumática e Hidráulica', local: 'Bloco B · Sala B-103', foco: 'Sistemas eletropneumáticos e hidráulicos.', areas: [], palavras: ['pneumátic', 'hidráulic', 'eletropneumátic', 'fluido'] },
+            { id: 'B-104', curto: 'Instrumentação Industrial', nome: 'Laboratório de Instrumentação Industrial', local: 'Bloco B · Sala B-104', foco: 'Instrumentação básica, industrial e analítica.', areas: [], palavras: ['instrumentação', 'sensor', 'medição', 'vibração', 'espectroscóp', 'analítica', 'calibração'] },
+            { id: 'B-105', curto: 'Automação', nome: 'Laboratório de Automação', local: 'Bloco B · Sala B-105', foco: 'CLP, supervisórios e plantas de controle de processo.', areas: [], palavras: ['automação', 'clp', 'plc', 'supervisório', 'controle de processo', 'planta didática'] },
+            { id: 'B-201', curto: 'Eletrônica', nome: 'Laboratório de Eletrônica', local: 'Bloco B · Sala B-201', foco: 'Práticas de eletrônica.', areas: [], palavras: ['eletrônica', 'amplificador', 'microeletrônica', 'semicondutor', 'placa de circuito'] },
+            { id: 'B-203', curto: 'Microcontroladores e Eletrônica Digital', nome: 'Laboratório de Microcontroladores e Eletrônica Digital', local: 'Bloco B · Sala B-203', foco: 'Circuitos digitais e sistemas embarcados.', areas: [], palavras: ['microcontrolador', 'embarcado', 'arduino', 'esp32', 'eletrônica digital', 'internet das coisas', 'iot'] },
+            { id: 'B-204/206', curto: 'Eletricidade e Circuitos A', nome: 'Laboratório de Eletricidade e Circuitos A', local: 'Bloco B · Salas B-204 e B-206', foco: 'Fundamentos de circuitos e eletricidade.', areas: ['Engenharia Elétrica'], palavras: ['circuito', 'eletricidade', 'corrente contínua', 'corrente alternada'] },
+            { id: 'B-205', curto: 'Controle Eletromagnético', nome: 'Laboratório de Controle Eletromagnético', local: 'Bloco B · Sala B-205', foco: 'Controle e fenômenos eletromagnéticos.', areas: [], palavras: ['eletromagn', 'controle', 'frequência', 'malha fechada'] },
+            { id: 'B-106/208', curto: 'Laboratórios de Informática', nome: 'Laboratórios de Informática', local: 'Bloco B · Salas B-106 e B-208', foco: 'Máquinas com Windows/Linux e softwares técnicos para cursos técnicos e graduação.', areas: ['Ciência da Computação'], palavras: ['informática', 'software', 'algoritmo', 'programação', 'inteligência artificial', 'redes neurais', 'aprendizado de máquina', 'visão computacional', 'simulação', 'simulado', 'digital', 'plataforma', 'aplicativo', 'dados', 'linguagem natural', 'modelo de linguagem'] },
+            { id: 'LaTIC', curto: 'LaTIC — Cacau e Chocolate', nome: 'Laboratório de Tecnologia e Inovação em Cacau e Chocolate (LaTIC)', local: 'Campus Linhares', foco: 'Tecnologia e inovação em cacau e chocolate.', areas: [], palavras: ['cacau', 'chocolate', 'amêndoa', 'cacauicultura', 'fermentação'] },
+            { id: 'LaTeC', curto: 'LaTeC — Teoria e Técnicas da Computação', nome: 'Laboratório de Estudos em Técnicas e Teoria da Computação (LaTeC)', local: 'Campus Linhares', foco: 'Estudos em técnicas e teoria da computação, vinculado a grupos de pesquisa.', areas: ['Ciência da Computação'], palavras: ['teoria da computação', 'algoritmo', 'complexidade', 'grafos', 'otimização', 'computabilidade', 'estruturas de dados', 'lógica matemática', 'correção automatizada'] },
+            { id: 'BIO', curto: 'Laboratório de Biologia', nome: 'Laboratório de Biologia', local: 'Campus Linhares', foco: 'Apoio a atividades de biologia, ecologia e biodiversidade.', areas: ['Biologia Geral', 'Ecologia', 'Ciências Biológicas'], palavras: ['abelha', 'meliponicultura', 'biodiversidade', 'botânica', 'genética', 'sementes', 'mudas', 'ecologia', 'fauna', 'flora'] },
+            { id: 'FIS', curto: 'Laboratório de Física', nome: 'Laboratório de Física', local: 'Campus Linhares', foco: 'Apoio a práticas e experimentos de física.', areas: ['Física'], palavras: ['astronomia', 'célula solar', 'células solares', 'solar', 'óptic', 'laser', 'espectroscóp', 'termodinâm', 'mecânica quântica', 'eletromagnet'] }
+        ];
+
+        // Correspondência aproximada entre área do projeto e grupos cadastrados no
+        // campus, usada só quando o coordenador não aparece como líder de um grupo.
+        const GRUPOS_POR_AREA = {
+            'Engenharia Elétrica': ['GPRAI'],
+            'Ciências Ambientais': ['ECOINOVA'],
+            'Ecologia': ['ECOINOVA'],
+            'Biologia Geral': ['GIACNTEC'],
+            'Educação': ['ECI', 'Lieppe'],
+            'Ensino': ['ECI', 'Lieppe'],
+            'Administração': ['GEPAEP', 'GEPACE'],
+            'Agronomia': ['ECOINOVA', 'GIACNTEC']
+        };
+        let relatorioEscopo = 'exec';
 
         // ===== TEMA =====
         const themeToggle = document.getElementById('themeToggle');
@@ -1628,6 +1879,128 @@
 
         document.getElementById('tableSearchEditais').addEventListener('input', debounce(aplicarFiltrosEditais));
 
+        // ===== GRUPOS DE PESQUISA E LABORATÓRIOS (REGRAS DE SUGESTÃO) =====
+        function normalizar(txt) {
+            return String(txt == null ? '' : txt)
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        function escaparHtml(txt) {
+            return String(txt == null ? '' : txt).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function ehLinhares(p) {
+            return (p.campusExecucao || p.campusLotacao) === 'Linhares';
+        }
+
+        function projetosEmExecucaoLinhares() {
+            return projetos.filter(p => ehLinhares(p) && situacaoVigencia(p) === 'Em andamento');
+        }
+
+        // Grupo de pesquisa do projeto:
+        // 1) coordenador é liderança de algum grupo cadastrado → vínculo direto;
+        // 2) senão, grupos da mesma área de conhecimento → correspondência aproximada.
+        function inferirGrupos(p) {
+            const coord = normalizar(p.coordenador);
+            const lista = Array.isArray(grupos) ? grupos : [];
+            const exatos = [];
+            lista.forEach(g => {
+                const lideres = String(g.lider || '').split(',').map(normalizar).filter(Boolean);
+                if (coord && lideres.includes(coord)) {
+                    exatos.push({ grupo: g, exato: true, motivo: 'Coordenação é liderança do grupo' });
+                }
+            });
+            if (exatos.length) return exatos;
+            const nomes = GRUPOS_POR_AREA[p.area] || [];
+            return lista
+                .filter(g => nomes.includes(g.nome))
+                .map(g => ({ grupo: g, exato: false, motivo: 'Correspondência aproximada pela área do projeto' }));
+        }
+
+        // Possíveis laboratórios do campus para o projeto, por área e palavras-chave do título.
+        function inferirLaboratorios(p) {
+            const alvo = normalizar(p.nome);
+            const area = String(p.area || '').trim();
+            return LABORATORIOS.map((lab, ordem) => {
+                let pontos = 0;
+                const motivos = [];
+                if (area && lab.areas.includes(area)) {
+                    pontos += 1;
+                    motivos.push('Área do projeto: ' + area);
+                }
+                (lab.palavras || []).forEach(kw => {
+                    if (alvo.includes(normalizar(kw))) {
+                        pontos += 2;
+                        motivos.push('Título menciona "' + kw + '"');
+                    }
+                });
+                return { lab, pontos, motivos, ordem };
+            })
+            .filter(x => x.pontos > 0)
+            .sort((a, b) => b.pontos - a.pontos || a.ordem - b.ordem)
+            .slice(0, 3);
+        }
+
+        function htmlGrupos(p) {
+            const itens = inferirGrupos(p);
+            if (!itens.length) return '<span class="cell-note">Não identificado no SIGPESQ</span>';
+            const chips = itens.map(x =>
+                `<span class="grupo-chip ${x.exato ? '' : 'aprox'}" title="${escaparHtml(x.motivo)}">${escaparHtml(x.grupo.nome)}</span>`
+            ).join('');
+            const aprox = itens.some(x => !x.exato);
+            return `<div class="chip-list">${chips}</div>${aprox ? '<span class="mini-info">correspondência por área (aproximada)</span>' : ''}`;
+        }
+
+        function htmlLabs(p, comMotivos) {
+            const itens = inferirLaboratorios(p);
+            if (!itens.length) return '<span class="cell-note">Sem laboratório específico mapeado</span>';
+            if (comMotivos) {
+                return `<ul class="lab-sugestoes">${itens.map(x => `
+                    <li>
+                        <span class="lab-chip"><span class="lab-id">${escaparHtml(x.lab.id)}</span> ${escaparHtml(x.lab.curto)}</span>
+                        <span class="mini-info">${escaparHtml(x.motivos.join(' · '))}</span>
+                    </li>`).join('')}</ul>`;
+            }
+            return `<div class="chip-list">${itens.map(x =>
+                `<span class="lab-chip" title="${escaparHtml(x.motivos.join(' · '))}"><span class="lab-id">${escaparHtml(x.lab.id)}</span> ${escaparHtml(x.lab.curto)}</span>`
+            ).join('')}</div>`;
+        }
+
+        // ===== ESCOPO RÁPIDO (IFES LINHARES · EM EXECUÇÃO) =====
+        function aplicarEscopo(modo) {
+            const campus = document.getElementById('filterCampus');
+            const vigencia = document.getElementById('filterVigencia');
+            if (modo === 'exec') {
+                campus.value = 'Linhares';
+                vigencia.value = 'Em andamento';
+            } else {
+                campus.value = '';
+                vigencia.value = '';
+            }
+            aplicarFiltros();
+        }
+
+        function sincronizarEscopo() {
+            const campus = document.getElementById('filterCampus').value;
+            const vigencia = document.getElementById('filterVigencia').value;
+            const exec = document.getElementById('scopeExec');
+            const todos = document.getElementById('scopeTodos');
+            if (!exec || !todos) return;
+            const ativoExec = campus === 'Linhares' && vigencia === 'Em andamento';
+            const ativoTodos = campus === '' && vigencia === '';
+            exec.classList.toggle('active', ativoExec);
+            exec.setAttribute('aria-pressed', String(ativoExec));
+            todos.classList.toggle('active', ativoTodos);
+            todos.setAttribute('aria-pressed', String(ativoTodos));
+            const qtd = document.getElementById('scopeExecCount');
+            if (qtd) qtd.textContent = projetosEmExecucaoLinhares().length;
+        }
+
         // ===== CARREGAR DADOS =====
         async function carregarDados() {
             try {
@@ -1649,7 +2022,15 @@
 
                 renderKPIs();
                 popularFiltros();
-                aplicarFiltros();
+                // Recorte padrão: somente projetos do IFES Linhares em execução.
+                // Se a base local estiver sem datas de vigência (nenhum em execução),
+                // cai para "Todos os projetos" para não exibir uma tabela vazia.
+                if (projetosEmExecucaoLinhares().length) {
+                    aplicarEscopo('exec');
+                } else {
+                    relatorioEscopo = 'todos';
+                    aplicarEscopo('todos');
+                }
                 renderActivityFeed(projetos);
                 try { initCharts(projetos); } catch (ec) { console.error('Erro ao renderizar gráficos:', ec); }
                 renderRelatorio();
@@ -1658,6 +2039,7 @@
                     popularFiltrosGrupos();
                     aplicarFiltrosGrupos();
                 }
+                renderLaboratorios();
 
                 if (editais.length > 0) {
                     popularFiltrosEditais();
@@ -1694,13 +2076,14 @@
             const visiveis = projetos.filter(p => p.parecer !== 'Recusado');
             const areasAprovadas = [...new Set(visiveis.map(p => p.area).filter(Boolean))];
             const comFinanciamento = visiveis.filter(p => parseInt(p.financiamentos) > 0).length;
-            const emAndamento = visiveis.filter(p => situacaoVigencia(p) === 'Em andamento').length;
+            // "Em andamento" considera o recorte do campus: IFES Linhares
+            const emAndamento = visiveis.filter(p => situacaoVigencia(p) === 'Em andamento' && (p.campusExecucao || p.campusLotacao) === 'Linhares').length;
             const finalizados = visiveis.filter(p => situacaoVigencia(p) === 'Finalizado').length;
 
             const stats = [
                 { icone: 'total', label: 'Total de Projetos', val: projetos.length, cor: '#1d4ed8' },
                 { icone: 'aprovados', label: 'Aprovados', val: projetos.filter(p => p.parecer === 'Aprovado').length, cor: '#059669', filtro: 'parecer', valor: 'Aprovado' },
-                { icone: 'andamento', label: 'Em Andamento', val: emAndamento, cor: '#0d9488', filtro: 'vigencia', valor: 'Em andamento', hint: 'vigência ativa' },
+                { icone: 'andamento', label: 'Em Andamento', val: emAndamento, cor: '#0d9488', filtro: 'vigencia', valor: 'Em andamento', hint: 'IFES Linhares · vigência ativa' },
                 { icone: 'finalizados', label: 'Finalizados', val: finalizados, cor: '#475569', filtro: 'vigencia', valor: 'Finalizado', hint: 'vigência encerrada' },
                 { icone: 'financiamento', label: 'Com Financiamento', val: comFinanciamento, cor: '#7c3aed', filtro: 'financiamento', valor: '1+' },
                 { icone: 'areas', label: 'Áreas de Conhecimento', val: areasAprovadas.length, cor: '#b45309' }
@@ -1740,12 +2123,17 @@
             document.getElementById('filterAno').value = '';
             document.getElementById('filterVigencia').value = '';
             document.getElementById('filterFin').value = '';
+            document.getElementById('filterGrupo').value = '';
+            document.getElementById('filterLab').value = '';
 
             // Aplicar apenas o filtro do KPI clicado
             if (campo === 'parecer') {
                 document.getElementById('filterParecer').value = valor;
             } else if (campo === 'vigencia') {
                 document.getElementById('filterVigencia').value = valor;
+                if (valor === 'Em andamento') {
+                    document.getElementById('filterCampus').value = 'Linhares';
+                }
             } else if (campo === 'financiamento') {
                 document.getElementById('filterFin').value = '1+';
             }
@@ -1806,7 +2194,7 @@
             }
 
             if (!data.length) {
-                tbody.innerHTML = `<tr><td colspan="7">
+                tbody.innerHTML = `<tr><td colspan="8">
                     <div class="empty">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
                         <strong>Nenhum projeto encontrado</strong>
@@ -1822,9 +2210,13 @@
                 <tr>
                     <td class="cell-code"><code>${p.id || '—'}</code></td>
                     <td class="cell-title">${p.nome || '—'}</td>
-                    <td class="cell-muted" data-label="Coordenador">${p.coordenador || '—'}</td>
+                    <td class="cell-muted" data-label="Coordenador / grupo">
+                        <div>${p.coordenador || '—'}</div>
+                        <div class="coord-grupo">${htmlGrupos(p)}</div>
+                    </td>
                     <td class="cell-muted cell-nowrap" data-label="Campus">${p.campusExecucao || p.campusLotacao || '—'}</td>
                     <td class="cell-muted" data-label="Área">${p.area || '—'}</td>
+                    <td data-label="Laboratórios possíveis">${htmlLabs(p)}</td>
                     <td data-label="Vigência">
                         <div class="vigencia-cell">
                             ${pill(vigencia, classeVigencia(vigencia))}
@@ -2051,6 +2443,15 @@
         }
 
         // ===== RELATÓRIO =====
+        function definirEscopoRelatorio(escopo) {
+            relatorioEscopo = escopo;
+            renderRelatorio();
+        }
+
+        function dataHojeFormatada() {
+            return new Date().toLocaleDateString('pt-BR');
+        }
+
         function renderRelatorio() {
             const el = document.getElementById('relatorioContent');
             if (!projetos.length) {
@@ -2058,6 +2459,144 @@
                 return;
             }
 
+            const emExecucao = projetosEmExecucaoLinhares();
+            const escopoExec = relatorioEscopo === 'exec';
+            const seletor = `
+                <div class="scope-bar" role="group" aria-label="Escopo do relatório">
+                    <button type="button" class="scope-btn ${escopoExec ? 'active' : ''}" aria-pressed="${escopoExec}" onclick="definirEscopoRelatorio('exec')">IFES Linhares · Em execução <span class="scope-count">${emExecucao.length}</span></button>
+                    <button type="button" class="scope-btn ${!escopoExec ? 'active' : ''}" aria-pressed="${!escopoExec}" onclick="definirEscopoRelatorio('todos')">Todos os projetos <span class="scope-count">${projetos.length}</span></button>
+                </div>`;
+
+            el.innerHTML = escopoExec ? seletor + relatorioEmExecucao(emExecucao) : seletor + relatorioGeral();
+        }
+
+        function tabelaRelatorio(cabecalhos, linhasHtml) {
+            return `<div class="table-wrapper" style="margin-bottom:18px; border:1px solid var(--border); border-radius:10px;">
+                <table class="relatorio-tabela">
+                    <thead><tr>${cabecalhos.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+                    <tbody>${linhasHtml}</tbody>
+                </table>
+            </div>`;
+        }
+
+        function relatorioEmExecucao(lista) {
+            if (!lista.length) {
+                return '<p class="report-note">Nenhum projeto do IFES Campus Linhares com vigência ativa no momento.</p>';
+            }
+
+            const gruposEnvolvidos = new Set();
+            const labsEnvolvidos = new Set();
+            const coordenadores = new Set();
+            const semLab = [];
+            const porLab = {};
+            const porGrupo = {};
+
+            const linhasDetalhe = lista.map(p => {
+                const gs = inferirGrupos(p);
+                const ls = inferirLaboratorios(p);
+                if (p.coordenador) coordenadores.add(p.coordenador);
+                gs.forEach(x => {
+                    gruposEnvolvidos.add(x.grupo.nome);
+                    if (!porGrupo[x.grupo.nome]) porGrupo[x.grupo.nome] = { grupo: x.grupo, projetos: [] };
+                    porGrupo[x.grupo.nome].projetos.push(p);
+                });
+                ls.forEach(x => {
+                    labsEnvolvidos.add(x.lab.id);
+                    if (!porLab[x.lab.id]) porLab[x.lab.id] = { lab: x.lab, projetos: [] };
+                    porLab[x.lab.id].projetos.push(p);
+                });
+                if (!ls.length) semLab.push(p);
+
+                return `<tr>
+                    <td class="cell-title">
+                        <code>${escaparHtml(p.id || '—')}</code> ${escaparHtml(p.nome || '—')}
+                        <span class="mini-info">Área: ${escaparHtml(p.area || '—')}</span>
+                    </td>
+                    <td data-label="Professor(a)">${escaparHtml(p.coordenador || '—')}</td>
+                    <td data-label="Grupo de pesquisa">${htmlGrupos(p)}</td>
+                    <td data-label="Laboratórios possíveis">${htmlLabs(p, true)}</td>
+                    <td class="cell-muted cell-nowrap" data-label="Vigência">${p.inicio ? formatarData(p.inicio) : '?'} a ${p.fim ? formatarData(p.fim) : 'sem término'}</td>
+                </tr>`;
+            }).join('');
+
+            const linhasLabs = Object.values(porLab)
+                .sort((a, b) => b.projetos.length - a.projetos.length || a.lab.id.localeCompare(b.lab.id, 'pt-BR', { numeric: true }))
+                .map(({ lab, projetos: ps }) => `<tr>
+                    <td class="cell-title"><span class="lab-chip"><span class="lab-id">${escaparHtml(lab.id)}</span> ${escaparHtml(lab.nome)}</span></td>
+                    <td class="cell-muted" data-label="Local">${escaparHtml(lab.local)}</td>
+                    <td class="num" data-label="Nº de projetos"><strong>${ps.length}</strong></td>
+                    <td data-label="Projetos">${ps.map(p => `<div><code>${escaparHtml(p.id || '—')}</code> ${escaparHtml(p.nome || '—')}</div>`).join('')}</td>
+                </tr>`).join('');
+
+            const linhasGrupos = Object.values(porGrupo)
+                .sort((a, b) => b.projetos.length - a.projetos.length || a.grupo.nome.localeCompare(b.grupo.nome, 'pt-BR'))
+                .map(({ grupo, projetos: ps }) => {
+                    const exato = ps.some(p => inferirGrupos(p).some(x => x.exato && x.grupo.nome === grupo.nome));
+                    return `<tr>
+                        <td class="cell-title">${escaparHtml(grupo.nome)}${exato ? '' : ' <span class="mini-info">(correspondência por área, aproximada)</span>'}</td>
+                        <td class="cell-muted" data-label="Liderança">${escaparHtml(grupo.lider || '—')}</td>
+                        <td class="cell-muted" data-label="Área do grupo">${escaparHtml(grupo.area || '—')}</td>
+                        <td class="num" data-label="Nº de projetos"><strong>${ps.length}</strong></td>
+                        <td data-label="Projetos">${ps.map(p => `<div><code>${escaparHtml(p.id || '—')}</code> ${escaparHtml(p.nome || '—')}</div>`).join('')}</td>
+                    </tr>`;
+                }).join('');
+
+            const semGrupo = lista.filter(p => !inferirGrupos(p).length);
+            const linhasSemLab = semLab.length
+                ? semLab.map(p => `<tr>
+                        <td class="cell-title"><code>${escaparHtml(p.id || '—')}</code> ${escaparHtml(p.nome || '—')}</td>
+                        <td data-label="Professor(a)">${escaparHtml(p.coordenador || '—')}</td>
+                        <td class="cell-muted" data-label="Área">${escaparHtml(p.area || '—')}</td>
+                        <td data-label="Grupo de pesquisa">${htmlGrupos(p)}</td>
+                    </tr>`).join('')
+                : '<tr><td colspan="4" class="cell-muted">Todos os projetos em execução têm ao menos um laboratório possível mapeado.</td></tr>';
+
+            return `
+                <h3 class="report-title">Panorama dos projetos em execução — IFES Campus Linhares</h3>
+                <div class="kpi-grid">
+                    ${miniKpi('Projetos em Execução', lista.length)}
+                    ${miniKpi('Professores / Coordenações', coordenadores.size)}
+                    ${miniKpi('Grupos de Pesquisa', gruposEnvolvidos.size)}
+                    ${miniKpi('Laboratórios Possíveis', labsEnvolvidos.size)}
+                    ${miniKpi('Sem Laboratório Mapeado', semLab.length)}
+                    ${miniKpi('Sem Grupo Identificado', semGrupo.length)}
+                </div>
+                <p class="report-note">
+                    <strong>Recorte:</strong> projetos com parecer aprovado, campus de execução/lotação <strong>Linhares</strong> e vigência ativa em ${dataHojeFormatada()}.
+                    <strong>Grupo de pesquisa:</strong> vínculo direto quando o(a) coordenador(a) é liderança de um grupo cadastrado no SIGPESQ; caso contrário, correspondência aproximada pela área do conhecimento (indicada no relatório).
+                    <strong>Laboratórios:</strong> sugestões automáticas geradas pela área do projeto e por palavras-chave do título, com base no catálogo de laboratórios do campus (Bloco B, LaTIC, LaTeC, Biologia e Física). A disponibilidade do espaço deve ser confirmada com a coordenação do laboratório e com o portfólio do Integra IFES.
+                </p>
+
+                <h3 class="report-title">Projetos em execução: professor, grupo de pesquisa e laboratórios possíveis</h3>
+                <div class="table-wrapper" style="margin-bottom:18px; border:1px solid var(--border); border-radius:10px;">
+                    <table class="relatorio-detalhe">
+                        <thead>
+                            <tr>
+                                <th scope="col">Projeto</th>
+                                <th scope="col">Professor(a) / Coordenação</th>
+                                <th scope="col">Grupo de pesquisa</th>
+                                <th scope="col">Laboratórios possíveis no campus</th>
+                                <th scope="col">Vigência</th>
+                            </tr>
+                        </thead>
+                        <tbody>${linhasDetalhe}</tbody>
+                    </table>
+                </div>
+
+                <h3 class="report-title">Laboratórios possíveis por projetos em execução</h3>
+                ${tabelaRelatorio(['Laboratório', 'Local', 'Nº de projetos', 'Projetos em execução'], linhasLabs)}
+
+                <h3 class="report-title">Projetos em execução por grupo de pesquisa</h3>
+                ${tabelaRelatorio(['Grupo de pesquisa', 'Liderança', 'Área do grupo', 'Nº de projetos', 'Projetos em execução'], linhasGrupos)}
+                ${semGrupo.length ? `<p class="report-note">Projetos sem grupo identificado no SIGPESQ (${semGrupo.length}): ${semGrupo.map(p => `${escaparHtml(p.id || '')} — ${escaparHtml(p.nome || '')}`).join('; ')}.</p>` : ''}
+
+                <h3 class="report-title">Projetos sem laboratório específico mapeado</h3>
+                ${tabelaRelatorio(['Projeto', 'Professor(a) / Coordenação', 'Área', 'Grupo de pesquisa'], linhasSemLab)}
+                <p class="report-note">Esses projetos não encontraram correspondência automática com os laboratórios do catálogo. Vale verificar diretamente com a Diretoria de Pesquisa e Extensão outros espaços do campus (núcleos de pesquisa, salas de apoio e laboratórios de uso restrito) que possam atender ao projeto.</p>
+            `;
+        }
+
+        function relatorioGeral() {
             const aprovados = projetos.filter(p => p.parecer === 'Aprovado').length;
             const recusados = projetos.filter(p => p.parecer === 'Recusado').length;
             const comFin = projetos.filter(p => parseInt(p.financiamentos) > 0).length;
@@ -2070,7 +2609,7 @@
             const porVigencia = contar(projetos, p => situacaoVigencia(p));
             const porCoordenador = contar(projetos, p => p.coordenador);
 
-            el.innerHTML = `
+            return `
                 <h3 class="report-title">Visão Geral</h3>
                 <div class="kpi-grid">
                     ${miniKpi('Total de Projetos', projetos.length)}
@@ -2143,23 +2682,45 @@
             preencherSelect('filterArea', areas);
             preencherSelect('filterParecer', pareceres);
             preencherSelect('filterAno', anos);
+
+            const nomesGrupos = (Array.isArray(grupos) ? grupos : [])
+                .map(g => g.nome)
+                .filter(Boolean)
+                .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+            preencherSelect('filterGrupo', nomesGrupos, 'Sem grupo identificado', '__sem__');
+
+            const labs = [...LABORATORIOS]
+                .sort((a, b) => a.id.localeCompare(b.id, 'pt-BR', { numeric: true }))
+                .map(l => ({ valor: l.id, texto: `${l.id} · ${l.curto}` }));
+            preencherSelect('filterLab', labs, 'Sem laboratório específico', '__sem__');
         }
 
-        function preencherSelect(id, opcoes) {
+        function preencherSelect(id, opcoes, rotuloSem, valorSem) {
             const sel = document.getElementById(id);
             const atual = sel.value;
-            sel.innerHTML = '<option value="">Todos</option>' + opcoes.map(o => `<option value="${o}">${o}</option>`).join('');
+            let html = '<option value="">Todos</option>';
+            html += opcoes.map(o => {
+                if (o && typeof o === 'object') {
+                    return `<option value="${escaparHtml(o.valor)}">${escaparHtml(o.texto)}</option>`;
+                }
+                return `<option value="${escaparHtml(o)}">${escaparHtml(o)}</option>`;
+            }).join('');
+            if (rotuloSem) html += `<option value="${escaparHtml(valorSem)}">${escaparHtml(rotuloSem)}</option>`;
+            sel.innerHTML = html;
             sel.value = atual;
+            if (sel.value !== atual) sel.value = '';
         }
 
         function aplicarFiltros() {
-            const termo = (document.getElementById('tableSearch').value || '').toLowerCase();
+            const termo = normalizar(document.getElementById('tableSearch').value || '');
             const fCampus = document.getElementById('filterCampus').value;
             const fArea = document.getElementById('filterArea').value;
             const fParecer = document.getElementById('filterParecer').value;
             const fAno = document.getElementById('filterAno').value;
             const fVigencia = document.getElementById('filterVigencia').value;
             const fFin = document.getElementById('filterFin').value;
+            const fGrupo = document.getElementById('filterGrupo').value;
+            const fLab = document.getElementById('filterLab').value;
 
             dadosFiltrados = projetos.filter(p => {
                 const campus = p.campusExecucao || p.campusLotacao || '';
@@ -2171,14 +2732,35 @@
                 if (fFin === '0' && parseInt(p.financiamentos) > 0) return false;
                 if (fFin === '1+' && parseInt(p.financiamentos) <= 0) return false;
 
+                const gruposProjeto = inferirGrupos(p);
+                if (fGrupo) {
+                    const nomes = gruposProjeto.map(x => x.grupo.nome);
+                    if (fGrupo === '__sem__') {
+                        if (nomes.length) return false;
+                    } else if (!nomes.includes(fGrupo)) return false;
+                }
+
+                const labsProjeto = inferirLaboratorios(p);
+                if (fLab) {
+                    const ids = labsProjeto.map(x => x.lab.id);
+                    if (fLab === '__sem__') {
+                        if (ids.length) return false;
+                    } else if (!ids.includes(fLab)) return false;
+                }
+
                 if (termo) {
-                    const alvo = `${p.nome} ${p.coordenador} ${p.area}`.toLowerCase();
+                    const alvo = normalizar([
+                        p.id, p.nome, p.coordenador, p.area,
+                        gruposProjeto.map(x => x.grupo.nome + ' ' + x.grupo.lider).join(' '),
+                        labsProjeto.map(x => x.lab.id + ' ' + x.lab.nome + ' ' + x.lab.curto).join(' ')
+                    ].join(' '));
                     if (!alvo.includes(termo)) return false;
                 }
                 return true;
             });
 
             renderTable(dadosFiltrados);
+            sincronizarEscopo();
         }
 
         function limparFiltros() {
@@ -2189,6 +2771,8 @@
             document.getElementById('filterAno').value = '';
             document.getElementById('filterVigencia').value = '';
             document.getElementById('filterFin').value = '';
+            document.getElementById('filterGrupo').value = '';
+            document.getElementById('filterLab').value = '';
             aplicarFiltros();
         }
 
@@ -2206,7 +2790,7 @@
         let sortDirection = false;
         function sortTable(colIndex) {
             sortDirection = !sortDirection;
-            const keys = ['id', 'nome', 'coordenador', 'campusExecucao', 'area', 'vigencia', 'parecer'];
+            const keys = ['id', 'nome', 'coordenador', 'campusExecucao', 'area', 'labs', 'vigencia', 'parecer'];
             const key = keys[colIndex];
 
             const valorOrdenacao = (p) => {
@@ -2214,6 +2798,9 @@
                     // Ordena pela data de término; sem término vai para o fim
                     const fim = parseData(p.fim);
                     return fim ? fim.toISOString().slice(0, 10) : '9999-12-31';
+                }
+                if (key === 'labs') {
+                    return inferirLaboratorios(p).map(x => x.lab.id).join(', ') || 'zzz';
                 }
                 return p[key] || '';
             };
@@ -2299,15 +2886,101 @@
 
         document.getElementById('tableSearchGrupos').addEventListener('input', debounce(aplicarFiltrosGrupos));
 
+        // ===== LABORATÓRIOS DO CAMPUS =====
+        function renderLaboratorios() {
+            const tbody = document.getElementById('tableBodyLabs');
+            if (!tbody) return;
+
+            const emExec = projetosEmExecucaoLinhares();
+            const uso = {};
+            LABORATORIOS.forEach(l => { uso[l.id] = []; });
+            emExec.forEach(p => {
+                inferirLaboratorios(p).forEach(x => {
+                    if (uso[x.lab.id]) uso[x.lab.id].push(p);
+                });
+            });
+
+            const termo = normalizar(document.getElementById('tableSearchLabs').value || '');
+            const filtroUso = document.getElementById('filterLabUso').value;
+
+            const linhas = LABORATORIOS.filter(l => {
+                const qtd = (uso[l.id] || []).length;
+                if (filtroUso === 'com' && !qtd) return false;
+                if (filtroUso === 'sem' && qtd) return false;
+                if (termo) {
+                    const alvo = normalizar([l.id, l.nome, l.curto, l.local, l.foco, (l.palavras || []).join(' ')].join(' '));
+                    if (!alvo.includes(termo)) return false;
+                }
+                return true;
+            });
+
+            const chip = document.getElementById('labsCount');
+            if (chip) chip.textContent = `${linhas.length} ${linhas.length === 1 ? 'laboratório' : 'laboratórios'}`;
+
+            if (!linhas.length) {
+                tbody.innerHTML = `<tr><td colspan="5">
+                    <div class="empty">
+                        <strong>Nenhum laboratório encontrado</strong>
+                        <span>Tente ajustar a busca ou o filtro aplicado.</span>
+                    </div>
+                </td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = linhas.map(l => {
+                const lista = uso[l.id] || [];
+                const projetosHtml = lista.length
+                    ? `<div class="chip-list">${lista.map(p => `<span class="grupo-chip" title="${escaparHtml(p.nome || '')}">${escaparHtml(p.id || '—')}</span>`).join('')}</div>`
+                    : '<span class="cell-note">Nenhum projeto em execução sugerido no momento</span>';
+                return `<tr>
+                    <td class="cell-title"><span class="lab-chip"><span class="lab-id">${escaparHtml(l.id)}</span> ${escaparHtml(l.nome)}</span></td>
+                    <td class="cell-muted" data-label="Local">${escaparHtml(l.local)}</td>
+                    <td class="cell-muted" data-label="Foco / estrutura">${escaparHtml(l.foco)}</td>
+                    <td data-label="Projetos em execução"><strong class="num">${lista.length}</strong> ${projetosHtml}</td>
+                    <td data-label="Ações"><button type="button" class="btn" style="height:30px; padding:0 10px; font-size:12px;" onclick="filtrarPorLaboratorio('${escaparHtml(l.id)}')" ${lista.length ? '' : 'disabled'}>Ver projetos</button></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function aplicarFiltrosLaboratorios() {
+            renderLaboratorios();
+        }
+
+        function filtrarPorLaboratorio(idLab) {
+            document.getElementById('tableSearch').value = '';
+            document.getElementById('filterArea').value = '';
+            document.getElementById('filterParecer').value = '';
+            document.getElementById('filterAno').value = '';
+            document.getElementById('filterFin').value = '';
+            document.getElementById('filterGrupo').value = '';
+            document.getElementById('filterCampus').value = 'Linhares';
+            document.getElementById('filterVigencia').value = 'Em andamento';
+            document.getElementById('filterLab').value = idLab;
+
+            const navProjetos = document.querySelector('.nav-item[data-section="projetos"]');
+            if (navProjetos) navProjetos.click();
+            aplicarFiltros();
+            document.getElementById('content-projetos').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('tableSearchLabs').addEventListener('input', debounce(aplicarFiltrosLaboratorios));
+
         // ===== EXPORTAR CSV =====
+        function csvCampo(valor) {
+            return `"${String(valor == null ? '' : valor).replace(/"/g, '""')}"`;
+        }
+
         function exportarDados() {
             const dados = dadosFiltrados.length ? dadosFiltrados : projetos;
             if (!dados.length) { alert('Nenhum dado para exportar'); return; }
-            const headers = ["Codigo", "Titulo", "Coordenador", "Campus Lotacao", "Campus Execucao", "Area", "Financiamentos", "Ano Inicio", "Inicio Vigencia", "Fim Vigencia", "Situacao Vigencia", "Parecer", "Atualizado Em"];
-            const rows = dados.map(p =>
-                [p.id, `"${p.nome}"`, `"${p.coordenador || ''}"`, p.campusLotacao || '', p.campusExecucao || '', p.area || '', p.financiamentos || '', p.anoInicio || '', p.inicio || '', p.fim || '', situacaoVigencia(p), p.parecer || '', p.atualizadoEm || ''].join(",")
-            );
-            const csv = "data:text/csv;charset=utf-8," + headers.join(",") + "\n" + rows.join("\n");
+            const headers = ["Codigo", "Titulo", "Coordenador", "Campus Lotacao", "Campus Execucao", "Area", "Grupo de Pesquisa", "Laboratorios Possiveis", "Financiamentos", "Ano Inicio", "Inicio Vigencia", "Fim Vigencia", "Situacao Vigencia", "Parecer", "Atualizado Em"];
+            const rows = dados.map(p => [
+                p.id, p.nome, p.coordenador, p.campusLotacao, p.campusExecucao, p.area,
+                inferirGrupos(p).map(x => x.grupo.nome).join('; '),
+                inferirLaboratorios(p).map(x => `${x.lab.id} - ${x.lab.nome}`).join('; '),
+                p.financiamentos, p.anoInicio, p.inicio, p.fim, situacaoVigencia(p), p.parecer, p.atualizadoEm
+            ].map(csvCampo).join(","));
+            const csv = "data:text/csv;charset=utf-8," + headers.map(csvCampo).join(",") + "\n" + rows.join("\n");
             const link = document.createElement("a");
             link.setAttribute("href", encodeURI(csv));
             link.setAttribute("download", "projetos_sigpesq_linhares.csv");
