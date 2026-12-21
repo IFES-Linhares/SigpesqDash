@@ -92,6 +92,20 @@ A aba **Projetos** abre por padrão no recorte **IFES Linhares · Em execução*
 > automático: a disponibilidade do espaço deve ser confirmada com a coordenação do
 > laboratório e com o portfólio de laboratórios do Integra IFES.
 
+## Editais com link para o PDF / página oficial
+
+Na aba **Editais**, o título de cada edital e o botão **Abrir PDF** / **Abrir página** levam
+para o campo `url` de `editais.json` em nova aba:
+
+- quando a URL aponta diretamente para um arquivo `.pdf` (ex.: FAPES e alguns editais da CAPES),
+  o botão aparece como **Abrir PDF** e o selo **PDF** é exibido;
+- quando a URL é a página oficial da chamada (ex.: CNPq, FINEP e demais CAPES), o botão aparece
+  como **Abrir página** e o selo **Página oficial** indica que o PDF/arquivo fica naquela página.
+
+As URLs são validadas para aceitar apenas `http`/`https`. Editais sem `url` válida mostram
+"Sem link". Para que um edital passe a abrir o PDF direto, basta que o coletor grave em `url`
+o endereço do PDF (como já ocorre com a FAPES).
+
 ## Publicação (Rota A — GitHub Pages)
 
 1. A coleta atualiza `docs/`.

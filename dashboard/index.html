@@ -866,7 +866,57 @@
         #projectsTable .lab-chip { white-space: normal; }
         .coord-grupo { margin-top: 5px; }
         #editaisTable, #gruposTable { min-width: 640px; }
+        #editaisTable { min-width: 760px; }
         #labsTable { min-width: 860px; }
+
+        /* Links dos editais */
+        .edital-link {
+            color: var(--text-main);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .edital-link:hover {
+            color: var(--primary-text);
+            border-bottom-color: currentColor;
+        }
+
+        .edital-link:focus-visible {
+            outline: none;
+            border-radius: 3px;
+            box-shadow: var(--ring);
+        }
+
+        .edital-meta { margin-top: 5px; }
+
+        .edital-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 1px 7px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .edital-badge.is-pdf { color: #b91c1c; background: #fef2f2; border-color: transparent; }
+        [data-theme="dark"] .edital-badge.is-pdf { color: #fca5a5; background: rgba(239, 68, 68, .13); }
+
+        .edital-btn {
+            height: 30px;
+            padding: 0 10px;
+            font-size: 12px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .edital-btn svg { width: 13px; height: 13px; }
 
         thead th {
             position: sticky;
@@ -1618,7 +1668,7 @@
                     <div class="table-head-row">
                         <div>
                             <h2 class="section-title">Editais de Fomento Abertos</h2>
-                            <p class="section-sub">Coleta automática de FAPES, CNPq, CAPES e FINEP — sem necessidade de CPF.</p>
+                            <p class="section-sub">Coleta automática de FAPES, CNPq, CAPES e FINEP — clique no título ou em "Abrir" para acessar o edital oficial (PDF ou página da agência).</p>
                         </div>
                         <div class="search-box">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1651,10 +1701,11 @@
                                 <th scope="col" tabindex="0" aria-sort="none" onclick="sortTableEditais(1)">Título<span class="sort-ico" aria-hidden="true">↕</span></th>
                                 <th scope="col" tabindex="0" aria-sort="none" onclick="sortTableEditais(2)">Prazo até<span class="sort-ico" aria-hidden="true">↕</span></th>
                                 <th scope="col" tabindex="0" aria-sort="none" onclick="sortTableEditais(3)">Situação<span class="sort-ico" aria-hidden="true">↕</span></th>
+                                <th scope="col">Edital</th>
                             </tr>
                         </thead>
                         <tbody id="tableBodyEditais">
-                            <tr><td colspan="4"><div class="skeleton" style="height:20px; width:100%"></div></td></tr>
+                            <tr><td colspan="5"><div class="skeleton" style="height:20px; width:100%"></div></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1831,10 +1882,24 @@
             });
         }
 
+        function urlSegura(url) {
+            try {
+                const parsed = new URL(String(url || '').trim(), window.location.href);
+                if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
+            } catch (e) {}
+            return '';
+        }
+
+        function ehArquivoPdf(url) {
+            return /\.pdf(\/|$|\?)/i.test(String(url || '').split('#')[0]);
+        }
+
+        const iconeLinkExterno = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+
         function renderTableEditais(data) {
             const tbody = document.getElementById('tableBodyEditais');
             if (!data.length) {
-                tbody.innerHTML = `<tr><td colspan="4">
+                tbody.innerHTML = `<tr><td colspan="5">
                     <div class="empty">
                         <strong>Nenhum edital encontrado</strong>
                         <span>Tente ajustar a busca ou o filtro de prazo.</span>
@@ -1845,12 +1910,25 @@
 
             tbody.innerHTML = data.map(e => {
                 const sit = e.situacao || 'Aberto';
+                const url = urlSegura(e.url);
+                const pdf = url && ehArquivoPdf(url);
+                const titulo = escaparHtml(e.titulo || '—');
+                const tituloHtml = url
+                    ? `<a class="edital-link" href="${escaparHtml(url)}" target="_blank" rel="noopener noreferrer" title="Abrir ${pdf ? 'o PDF' : 'a página oficial'} do edital em nova aba">${titulo}</a>`
+                    : titulo;
+                const selo = url
+                    ? `<span class="edital-badge ${pdf ? 'is-pdf' : ''}">${pdf ? 'PDF' : 'Página oficial'}</span>`
+                    : '';
+                const acao = url
+                    ? `<a class="btn edital-btn" href="${escaparHtml(url)}" target="_blank" rel="noopener noreferrer" title="Abrir ${pdf ? 'o PDF do edital' : 'a página oficial do edital'} em nova aba">${iconeLinkExterno}${pdf ? 'Abrir PDF' : 'Abrir página'}</a>`
+                    : '<span class="cell-note">Sem link</span>';
                 return `
                     <tr>
                         <td>${pill(e.agencia || '—', 'pill-info')}</td>
-                        <td class="cell-title cell-title-wide">${e.titulo || '—'}</td>
+                        <td class="cell-title cell-title-wide">${tituloHtml}${selo ? `<div class="edital-meta">${selo}</div>` : ''}</td>
                         <td class="cell-muted cell-nowrap num" data-label="Prazo até">${formatarData(e.prazoFim)}</td>
                         <td data-label="Situação">${pill(sit, sit === 'Aberto' ? 'pill-ok' : 'pill-neutral')}</td>
+                        <td data-label="Edital">${acao}</td>
                     </tr>
                 `;
             }).join('');
