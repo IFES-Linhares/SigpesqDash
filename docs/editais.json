@@ -100,15 +100,6 @@
   },
   {
     "agencia": "CNPq",
-    "titulo": "Chamada CNPq Nº 34/2026 - Auxílio à Promoção de Eventos Científicos, Tecnológicos e/ou de Inovação - ARC",
-    "prazoFim": "2026-03-31",
-    "prazoTexto": "2026-03-31",
-    "situacao": "Aberto",
-    "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-34-2026/chamada-publica-cnpq-N-34-2026",
-    "fonte": "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
-  },
-  {
-    "agencia": "CNPq",
     "titulo": "Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2026 – Vulnerabilidades em Eventos Climáticos Extremos",
     "prazoFim": "2026-03-31",
     "prazoTexto": "2026-03-31",
@@ -402,6 +393,15 @@
     "prazoTexto": "",
     "situacao": "Aberto",
     "url": "https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais/encontre-aqui/paises/multinacional/programa-move-africa-projetos",
+    "fonte": "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"
+  },
+  {
+    "agencia": "CAPES",
+    "titulo": "Edital 32/2026 - Seleção de Propostas de Novação no Âmbito da Política de Novação",
+    "prazoFim": "",
+    "prazoTexto": "",
+    "situacao": "Aberto",
+    "url": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2950948_sei___edital_32_23038-008761_2026_25.pdf/@@display-file/file",
     "fonte": "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"
   },
   {
